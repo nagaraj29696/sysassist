@@ -1,0 +1,8 @@
+[Desktop Entry]
+Type=Application
+Name=System Assistant
+Comment=Chat with your system using a local AI model
+Exec=sysassist
+Icon=sysassist
+Terminal=false
+Categories=System;Monitor;

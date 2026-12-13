@@ -1,0 +1,96 @@
+/* Palette: change these to re-theme the whole app */
+@define-color bg #0e1117;
+@define-color surface #161b24;
+@define-color raised #1d2430;
+@define-color line #283142;
+@define-color text #e6e9ef;
+@define-color muted #8b95a7;
+@define-color accent #7c6cff;
+@define-color accent2 #3fd0c9;
+@define-color good #3ddc97;
+@define-color warn #ffb454;
+@define-color bad #ff6b7a;
+
+window, headerbar { background-color: @bg; color: @text; }
+headerbar { box-shadow: none; border-bottom: 1px solid @line; }
+
+.sidebar { background-color: @surface; border-right: 1px solid @line; padding: 14px 10px; min-width: 180px; }
+.nav { background: transparent; }
+.nav row { border-radius: 10px; padding: 11px 12px; margin-bottom: 4px; color: @muted; transition: all 150ms ease; }
+.nav row:hover { background-color: @raised; color: @text; }
+.nav row:selected { background-color: alpha(@accent, 0.20); color: @text; box-shadow: inset 3px 0 0 @accent; }
+.foot { font-size: 11px; padding: 0 8px; }
+
+.stats { padding: 16px 20px 8px 20px; }
+.stat { background-color: @surface; border: 1px solid @line; border-radius: 14px; padding: 12px 16px; }
+.stat-title { font-size: 11px; font-weight: 700; letter-spacing: 1.5px; color: @muted; }
+.stat-value { font-size: 26px; font-weight: 800; }
+.stat progressbar trough, .stat progressbar progress { min-height: 6px; border-radius: 6px; }
+.stat progressbar trough { background-color: @raised; }
+.stat progressbar progress { background-image: linear-gradient(to right, @accent, @accent2); border: none; }
+.stat progressbar.warn progress { background-image: linear-gradient(to right, @warn, @warn); }
+.stat progressbar.crit progress { background-image: linear-gradient(to right, @bad, @bad); }
+
+.dim { color: @muted; font-size: 13px; }
+.title { font-weight: 700; }
+.num { font-family: "Ubuntu Mono", monospace; font-size: 14px; }
+
+.chat { padding: 16px 24px; }
+.welcome { padding: 34px 40px; }
+.hero { font-size: 24px; font-weight: 800; }
+button.chip { background: @surface; border: 1px solid @line; border-radius: 12px; padding: 12px; font-weight: 500; }
+button.chip:hover { border-color: @accent; background: alpha(@accent, 0.12); }
+
+.bubble { padding: 11px 15px; border-radius: 16px; }
+.bubble.user { background-image: linear-gradient(135deg, @accent, #5a4be0); color: white; border-bottom-right-radius: 4px; }
+.bubble.assistant { background-color: @surface; border: 1px solid @line; border-bottom-left-radius: 4px; }
+.bubble.error { background-color: alpha(@bad, 0.12); border: 1px solid alpha(@bad, 0.5); }
+.tool { font-family: "Ubuntu Mono", monospace; font-size: 12px; color: @accent2; background-color: alpha(@accent2, 0.10); border-radius: 20px; padding: 3px 12px; }
+
+.card { background-color: @raised; border: 1px solid @line; border-left: 4px solid @warn; border-radius: 12px; padding: 14px 16px; min-width: 360px; }
+.card.destructive { border-left-color: @bad; }
+
+@keyframes pulse { from { opacity: 0.45; } to { opacity: 1; } }
+.status { padding: 4px 26px; color: @accent2; }
+.thinking { font-family: "Ubuntu Mono", monospace; animation: pulse 900ms ease-in-out infinite alternate; }
+
+.composer { padding: 12px 20px 18px 20px; }
+entry { background-color: @surface; border: 1px solid @line; border-radius: 12px; min-height: 42px; padding: 0 12px; }
+entry:focus-within { border-color: @accent; }
+
+button { border-radius: 10px; }
+button.primary { background: @accent; color: white; font-weight: 700; padding: 6px 18px; }
+button.primary:hover { background: #8f81ff; }
+button.soft { background: @raised; border: 1px solid @line; }
+button.soft:hover { border-color: @accent; }
+button.danger { background: alpha(@bad, 0.12); color: @bad; border: 1px solid alpha(@bad, 0.35); }
+button.danger:hover { background: alpha(@bad, 0.25); }
+
+.toolbar { padding: 8px 20px; }
+.list { padding: 4px 20px 20px 20px; }
+.row { background-color: @surface; border: 1px solid @line; border-radius: 12px; padding: 9px 14px; }
+.row:hover { border-color: alpha(@accent, 0.6); }
+.dot.active { color: @good; }
+.dot.failed { color: @bad; }
+.dot.inactive { color: @muted; }
+
+.output { font-family: "Ubuntu Mono", monospace; font-size: 12px; padding: 10px; }
+.output, .output text { background-color: #0a0d12; color: @text; border-radius: 10px; }
+.data { color: @muted; font-size: 13px; }
+.bubble.thought { color: @muted; font-size: 12px; font-style: italic; border: 1px dashed @line; }
+.suggest { background-color: @surface; border: 1px solid @line; border-radius: 10px; padding: 6px 10px; }
+dropdown > button { background: @raised; border: 1px solid @line; }
+
+.panel { background-color: @surface; border: 1px solid @line; border-radius: 14px; padding: 14px 16px; }
+.panel .row { background-color: @raised; }
+progressbar.meter trough, progressbar.meter progress { min-height: 8px; border-radius: 8px; }
+progressbar.meter trough { background-color: @raised; }
+progressbar.meter progress { background-image: linear-gradient(to right, @accent, @accent2); border: none; }
+button.small { font-size: 12px; padding: 2px 8px; min-height: 20px; }
+.card.read { border-left-color: @accent2; }
+switch:checked { background-color: @accent; }
+
+.terminal { background-color: #0a0d12; border: 1px solid @line; border-radius: 12px; margin: 4px 20px 20px 20px; padding: 10px; }
+.nav row { padding: 8px 12px; margin-bottom: 2px; }
+
+.cloud { color: @warn; font-size: 12px; background-color: alpha(@warn, 0.12); border-radius: 20px; padding: 3px 10px; }

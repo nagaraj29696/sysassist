@@ -1,0 +1,11 @@
+[Unit]
+Description=System Assistant history recorder and alerts
+
+[Service]
+Environment=PYTHONPATH=/usr/share/sysassist
+ExecStart=/usr/bin/python3 -B -P -m sysassist.monitor
+Restart=on-failure
+Nice=10
+
+[Install]
+WantedBy=default.target
